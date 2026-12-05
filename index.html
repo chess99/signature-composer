@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="逐字手写你的签名，预览合并结果并下载透明 PNG。所有笔迹都在当前浏览器中处理。">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+  <title>逐字签名</title>
+</head>
+<body>
+  <div class="shell">
+    <header class="page-header">
+      <div class="site-title">
+        <span class="site-mark" aria-hidden="true"></span>
+        <h1>逐字签名</h1>
+      </div>
+      <p>每次写一个字，合并成一张透明签名图片。</p>
+    </header>
+
+    <main class="workspace">
+      <section class="panel writing-panel" id="editor" aria-labelledby="editor-title">
+        <div class="panel-heading">
+          <h2 id="editor-title" tabindex="-1">第 1 字</h2>
+          <span class="panel-hint">用手指、触控笔或鼠标书写</span>
+        </div>
+        <div class="drawing-surface">
+          <span class="drawing-prompt" id="drawing-prompt" aria-hidden="true">在方格内书写</span>
+          <canvas id="drawing" width="900" height="900" role="img" aria-labelledby="editor-title">
+            当前浏览器不支持画布。
+          </canvas>
+        </div>
+        <div class="editor-actions">
+          <div class="action-group">
+            <button id="undo" type="button" class="text-button" disabled>撤销</button>
+            <button id="clear" type="button" class="text-button" disabled>重写</button>
+          </div>
+          <div class="action-group">
+            <button id="next" type="button" class="button" disabled>下一字</button>
+            <button id="show-preview" type="button" class="button primary" disabled>合并预览</button>
+          </div>
+        </div>
+        <p role="status" class="status" id="status"></p>
+      </section>
+
+      <section class="panel preview-panel" id="preview" aria-labelledby="preview-title" hidden>
+        <div class="panel-heading">
+          <h2 id="preview-title" tabindex="-1">合并预览</h2>
+          <span class="panel-hint">透明 PNG</span>
+        </div>
+        <div class="preview-surface">
+          <canvas id="result" role="img" aria-label="合并后的手写签名"></canvas>
+        </div>
+        <p class="dimensions" id="dimensions"></p>
+        <div class="editor-actions">
+          <button id="back" type="button" class="button">返回修改</button>
+          <a id="download" class="button primary" download="手写签名.png">下载 PNG</a>
+        </div>
+      </section>
+
+      <aside class="panel characters-panel" aria-labelledby="characters-title">
+        <div class="panel-heading">
+          <h2 id="characters-title">签名字序</h2>
+          <span class="panel-hint" id="character-count">已写 0 字</span>
+        </div>
+        <ol id="characters" class="characters"></ol>
+        <div class="character-actions">
+          <button type="button" id="remove" class="text-button" disabled>删除当前字</button>
+          <button type="button" id="reset" class="text-button" disabled>重新开始</button>
+        </div>
+        <p class="privacy">笔迹仅在当前浏览器处理，刷新页面会清空。</p>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
