@@ -53,7 +53,6 @@ const exportOpts = {
   direction: "horizontal",
   scaleMode: "proportional",
   bg: "transparent",
-  surface: "checker",
 };
 
 const canCopyImage = typeof ClipboardItem !== "undefined" && Boolean(navigator.clipboard?.write);
@@ -443,6 +442,7 @@ function updatePreviewOutput() {
 
   const { width, height } = renderMerged(result, glyphs, exportOpts);
   const dataUrl = result.toDataURL("image/png");
+  previewSurface.dataset.surface = exportOpts.bg === "white" ? "paper" : "checker";
   resultImg.src = dataUrl;
   downloadLink.href = dataUrl;
   downloadLink.download = exportOpts.bg === "white" ? "手写签名-白底.png" : "手写签名.png";
@@ -637,17 +637,6 @@ spacingInput.addEventListener("input", () => {
   spacingValueEl.textContent = `${exportOpts.spacing} px`;
   updateLiveStrip();
   if (!preview.hidden) updatePreviewOutput();
-});
-
-const surfaceButtons = document.querySelectorAll("button[data-surface]");
-surfaceButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    exportOpts.surface = btn.dataset.surface;
-    previewSurface.dataset.surface = exportOpts.surface;
-    surfaceButtons.forEach(other => {
-      other.setAttribute("aria-pressed", String(other === btn));
-    });
-  });
 });
 
 document.querySelectorAll("[data-direction]").forEach(btn => {

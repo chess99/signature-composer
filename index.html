@@ -129,20 +129,9 @@
           <span class="panel-hint" id="dimensions"></span>
         </div>
 
-        <div class="preview-stage">
-          <div class="surface-switcher">
-            <span class="control-label">预览底色</span>
-            <div class="segmented" role="group" aria-label="预览底色">
-              <button type="button" class="seg-btn" data-surface="checker" aria-pressed="true">透明格</button>
-              <button type="button" class="seg-btn" data-surface="paper" aria-pressed="false">白纸</button>
-              <button type="button" class="seg-btn" data-surface="dark" aria-pressed="false">深色</button>
-            </div>
-          </div>
-
-          <div class="preview-surface" id="preview-surface" data-surface="checker">
-            <canvas id="result" hidden aria-hidden="true"></canvas>
-            <img id="result-img" alt="合并后的手写签名">
-          </div>
+        <div class="preview-surface" id="preview-surface" data-surface="checker">
+          <canvas id="result" hidden aria-hidden="true"></canvas>
+          <img id="result-img" alt="合并后的手写签名">
         </div>
 
         <div class="export-controls">
