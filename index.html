@@ -3,38 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="逐字手写你的签名，预览合并结果并下载透明 PNG。所有笔迹都在当前浏览器中处理。">
+  <title>逐字签名 — 免费在线手写签名生成工具，导出透明 PNG</title>
+  <meta name="description" content="逐字手写你的电子签名，支持手机、平板触控笔与电脑鼠标。自带自然笔锋、墨色与字间距调节，一键合并导出透明或白底 PNG，也可直接复制粘贴到 Word 与 PDF。纯浏览器本地处理，不上传任何笔迹。">
+  <meta name="keywords" content="手写签名,在线签名,透明背景签名,电子签名生成,PNG签名,逐字签名">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://cearl.cc/signature-composer/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="逐字签名">
+  <meta property="og:title" content="逐字签名 — 免费在线手写签名生成工具，导出透明 PNG">
+  <meta property="og:description" content="一次写一字，自在落笔，合成自然笔锋的透明 PNG 电子签名。纯浏览器本地处理，零上传。">
+  <meta property="og:url" content="https://cearl.cc/signature-composer/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="逐字签名 — 免费在线手写签名生成工具">
+  <meta name="twitter:description" content="逐字手写电子签名，支持自然笔锋、字间距调节与透明 PNG 导出，纯本地处理零上传。">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://cearl.cc/signature-composer/#app",
+    "name": "逐字签名",
+    "alternateName": "Signature Composer",
+    "url": "https://cearl.cc/signature-composer/",
+    "description": "逐字手写你的电子签名，支持手机、平板触控笔与电脑鼠标。自带自然笔锋、墨色与字间距调节，一键合并导出透明或白底 PNG，纯浏览器本地处理。",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "zh-CN",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CNY"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "晨笙",
+      "alternateName": "Cearl",
+      "url": "https://cearl.cc/"
+    }
+  }
+  </script>
+
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
-  <title>逐字签名</title>
 </head>
 <body>
   <div class="shell">
     <header class="page-header">
-      <div class="site-title">
-        <span class="site-mark" aria-hidden="true"></span>
-        <h1>逐字签名</h1>
+      <div class="header-main">
+        <div class="site-mark" aria-hidden="true"></div>
+        <div>
+          <h1>逐字签名</h1>
+          <p class="subtitle">一次写一字，自在落笔，合成透明手写签名</p>
+        </div>
       </div>
-      <p>每次写一个字，合并成一张透明签名图片。</p>
+      <div class="privacy-badge" title="所有笔迹与图片均在当前浏览器内存中完成，不产生任何网络请求">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <span>纯本地处理 · 零上传</span>
+      </div>
     </header>
 
     <main class="workspace">
       <section class="panel writing-panel" id="editor" aria-labelledby="editor-title">
         <div class="panel-heading">
           <h2 id="editor-title" tabindex="-1">第 1 字</h2>
-          <span class="panel-hint">用手指、触控笔或鼠标书写</span>
+          <span class="panel-hint">支持手指、触控笔与鼠标</span>
         </div>
-        <div class="drawing-surface">
-          <span class="drawing-prompt" id="drawing-prompt" aria-hidden="true">在方格内书写</span>
+
+        <div class="brush-toolbar" role="toolbar" aria-label="画笔设置">
+          <div class="toolbar-group" aria-label="墨色">
+            <button type="button" class="swatch" data-color="#141414" aria-label="墨黑" aria-pressed="true" style="--swatch: #141414"></button>
+            <button type="button" class="swatch" data-color="#1b3b72" aria-label="蓝黑" aria-pressed="false" style="--swatch: #1b3b72"></button>
+            <button type="button" class="swatch" data-color="#b83b2a" aria-label="朱红" aria-pressed="false" style="--swatch: #b83b2a"></button>
+          </div>
+
+          <div class="toolbar-divider" aria-hidden="true"></div>
+
+          <div class="toolbar-group segmented" aria-label="笔迹粗细">
+            <button type="button" class="seg-btn" data-width="8" aria-pressed="false">细</button>
+            <button type="button" class="seg-btn" data-width="12" aria-pressed="true">中</button>
+            <button type="button" class="seg-btn" data-width="17" aria-pressed="false">粗</button>
+          </div>
+
+          <div class="toolbar-divider" aria-hidden="true"></div>
+
+          <div class="toolbar-group">
+            <button type="button" class="chip-btn" id="toggle-calligraphy" aria-pressed="true">自然笔锋</button>
+            <button type="button" class="chip-btn" id="toggle-grid" aria-pressed="true">米字格</button>
+          </div>
+        </div>
+
+        <div class="drawing-surface" id="drawing-surface">
+          <div class="grid-lines" aria-hidden="true">
+            <span class="grid-frame"></span>
+            <span class="grid-axis-h"></span>
+            <span class="grid-axis-v"></span>
+          </div>
+          <span class="drawing-prompt" id="drawing-prompt" aria-hidden="true">在格内写第 1 字</span>
           <canvas id="drawing" width="900" height="900" role="img" aria-labelledby="editor-title">
             当前浏览器不支持画布。
           </canvas>
         </div>
+
         <div class="editor-actions">
           <div class="action-group">
-            <button id="undo" type="button" class="text-button" disabled>撤销</button>
+            <button id="undo" type="button" class="text-button" disabled title="撤销上一笔 (Ctrl/Cmd+Z)">撤销</button>
+            <button id="redo" type="button" class="text-button" disabled title="重做 (Ctrl/Cmd+Shift+Z)">重做</button>
             <button id="clear" type="button" class="text-button" disabled>重写</button>
           </div>
           <div class="action-group">
@@ -48,31 +126,129 @@
       <section class="panel preview-panel" id="preview" aria-labelledby="preview-title" hidden>
         <div class="panel-heading">
           <h2 id="preview-title" tabindex="-1">合并预览</h2>
-          <span class="panel-hint">透明 PNG</span>
+          <span class="panel-hint" id="dimensions"></span>
         </div>
-        <div class="preview-surface">
-          <canvas id="result" role="img" aria-label="合并后的手写签名"></canvas>
+
+        <div class="preview-stage">
+          <div class="surface-switcher">
+            <span class="control-label">预览底色</span>
+            <div class="segmented" role="group" aria-label="预览底色">
+              <button type="button" class="seg-btn" data-surface="checker" aria-pressed="true">透明格</button>
+              <button type="button" class="seg-btn" data-surface="paper" aria-pressed="false">白纸</button>
+              <button type="button" class="seg-btn" data-surface="dark" aria-pressed="false">深色</button>
+            </div>
+          </div>
+
+          <div class="preview-surface" id="preview-surface" data-surface="checker">
+            <canvas id="result" hidden aria-hidden="true"></canvas>
+            <img id="result-img" alt="合并后的手写签名">
+          </div>
         </div>
-        <p class="dimensions" id="dimensions"></p>
+
+        <div class="export-controls">
+          <label class="control-row range-row" for="spacing">
+            <span class="control-label">字间距</span>
+            <input id="spacing" type="range" min="0" max="80" step="2" value="28">
+            <span class="range-value" id="spacing-value">28 px</span>
+          </label>
+
+          <div class="control-grid">
+            <div class="control-row">
+              <span class="control-label">排版方向</span>
+              <div class="segmented" role="group" aria-label="排版方向">
+                <button type="button" class="seg-btn" data-direction="horizontal" aria-pressed="true">横排</button>
+                <button type="button" class="seg-btn" data-direction="vertical" aria-pressed="false">竖排</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <span class="control-label">大小比例</span>
+              <div class="segmented" role="group" aria-label="大小比例">
+                <button type="button" class="seg-btn" data-scale-mode="proportional" aria-pressed="true">原比例</button>
+                <button type="button" class="seg-btn" data-scale-mode="uniform" aria-pressed="false">等高对齐</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <span class="control-label">导出底色</span>
+              <div class="segmented" role="group" aria-label="导出底色">
+                <button type="button" class="seg-btn" data-export-bg="transparent" aria-pressed="true">透明 PNG</button>
+                <button type="button" class="seg-btn" data-export-bg="white" aria-pressed="false">白底 PNG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="editor-actions">
           <button id="back" type="button" class="button">返回修改</button>
-          <a id="download" class="button primary" download="手写签名.png">下载 PNG</a>
+          <div class="action-group">
+            <button id="copy-image" type="button" class="button">复制图片</button>
+            <a id="download" class="button primary" download="手写签名.png">下载 PNG</a>
+          </div>
         </div>
+        <p role="status" class="status" id="preview-status"></p>
+        <p class="mobile-tip">手机或微信内也可长按上方签名图片直接保存</p>
       </section>
 
       <aside class="panel characters-panel" aria-labelledby="characters-title">
+        <div class="live-strip-wrap" id="live-strip-wrap" hidden>
+          <div class="panel-heading compact">
+            <span class="strip-label">实时效果</span>
+            <span class="panel-hint">点击预览并导出</span>
+          </div>
+          <button type="button" id="live-strip-btn" class="live-strip" aria-label="查看合并预览">
+            <canvas id="live-strip-canvas" aria-hidden="true"></canvas>
+          </button>
+        </div>
+
         <div class="panel-heading">
           <h2 id="characters-title">签名字序</h2>
           <span class="panel-hint" id="character-count">已写 0 字</span>
         </div>
+
         <ol id="characters" class="characters"></ol>
+
         <div class="character-actions">
-          <button type="button" id="remove" class="text-button" disabled>删除当前字</button>
-          <button type="button" id="reset" class="text-button" disabled>重新开始</button>
+          <div class="action-group">
+            <button type="button" id="move-prev" class="text-button" disabled>前移</button>
+            <button type="button" id="move-next" class="text-button" disabled>后移</button>
+          </div>
+          <div class="action-group">
+            <button type="button" id="remove" class="text-button" disabled>删除此字</button>
+            <button type="button" id="reset" class="text-button" disabled>重新开始</button>
+          </div>
         </div>
-        <p class="privacy">笔迹仅在当前浏览器处理，刷新页面会清空。</p>
+
+        <p class="privacy">所有笔迹均仅在当前浏览器内存中处理，不上传服务器；刷新页面即清空，请及时保存。</p>
       </aside>
     </main>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="guide-heading">使用说明与常见场景</h2>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>为什么逐字书写</h3>
+          <p>手机屏幕与笔记本触控板横向空间有限，连写容易挤成一团。逐字在米字格里写好后自动裁边并合成，字形更舒展。</p>
+        </article>
+        <article class="guide-card">
+          <h3>如何贴到 Word / WPS / PDF</h3>
+          <p>导出透明 PNG 后插入文档，把图片环绕方式设为「浮于文字上方」即可直接落款；也可以点击「复制图片」直接粘贴。</p>
+        </article>
+        <article class="guide-card">
+          <h3>隐私与开源保障</h3>
+          <p>页面启用严格本地安全策略，零网络请求、无需登录、不缓存笔迹，断网环境下依然可以完整使用。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>逐字签名 · 浏览器本地手写签名工具</span>
+      <nav class="footer-links" aria-label="相关链接">
+        <a href="https://cearl.cc/" target="_blank" rel="noopener noreferrer">晨笙主页</a>
+        <a href="https://github.com/chess99/signature-composer" target="_blank" rel="noopener noreferrer">GitHub 开源</a>
+        <span>MIT License</span>
+      </nav>
+    </footer>
   </div>
 </body>
 </html>
