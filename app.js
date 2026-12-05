@@ -639,11 +639,12 @@ spacingInput.addEventListener("input", () => {
   if (!preview.hidden) updatePreviewOutput();
 });
 
-document.querySelectorAll("[data-surface]").forEach(btn => {
+const surfaceButtons = document.querySelectorAll("button[data-surface]");
+surfaceButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     exportOpts.surface = btn.dataset.surface;
     previewSurface.dataset.surface = exportOpts.surface;
-    document.querySelectorAll("[data-surface]").forEach(other => {
+    surfaceButtons.forEach(other => {
       other.setAttribute("aria-pressed", String(other === btn));
     });
   });

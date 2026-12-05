@@ -531,7 +531,9 @@ input[type="range"] {
   height: 3.75rem;
   padding: .45rem .65rem;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: .65rem;
   background: repeating-conic-gradient(#f3f0e8 0% 25%, #ffffff 0% 50%) 0 0 / 14px 14px;
