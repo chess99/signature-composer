@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>逐字签名书写区</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body class="editor-body">
+  <main class="workspace">
+    <section class="panel writing-panel" id="editor" aria-labelledby="editor-title">
+      <div class="panel-heading">
+        <h2 id="editor-title" tabindex="-1">第 1 字</h2>
+        <span class="panel-hint">支持手指、触控笔与鼠标</span>
+      </div>
+
+      <div class="brush-toolbar" role="toolbar" aria-label="画笔设置">
+        <div class="toolbar-group" aria-label="墨色">
+          <button type="button" class="swatch" data-color="#141414" aria-label="墨黑" aria-pressed="true"></button>
+          <button type="button" class="swatch" data-color="#1b3b72" aria-label="蓝黑" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-color="#b83b2a" aria-label="朱红" aria-pressed="false"></button>
+        </div>
+
+        <div class="toolbar-divider" aria-hidden="true"></div>
+
+        <div class="toolbar-group segmented" aria-label="笔迹粗细">
+          <button type="button" class="seg-btn" data-width="8" aria-pressed="false">细</button>
+          <button type="button" class="seg-btn" data-width="12" aria-pressed="true">中</button>
+          <button type="button" class="seg-btn" data-width="17" aria-pressed="false">粗</button>
+        </div>
+
+        <div class="toolbar-divider" aria-hidden="true"></div>
+
+        <div class="toolbar-group">
+          <button type="button" class="chip-btn" id="toggle-calligraphy" aria-pressed="true">自然笔锋</button>
+          <button type="button" class="chip-btn" id="toggle-grid" aria-pressed="true">米字格</button>
+        </div>
+      </div>
+
+      <div class="drawing-surface" id="drawing-surface">
+        <div class="grid-lines" aria-hidden="true">
+          <span class="grid-frame"></span>
+          <span class="grid-axis-h"></span>
+          <span class="grid-axis-v"></span>
+        </div>
+        <span class="drawing-prompt" id="drawing-prompt" aria-hidden="true">在格内写第 1 字</span>
+        <canvas id="drawing" width="900" height="900" role="img" aria-labelledby="editor-title">
+          当前浏览器不支持画布。
+        </canvas>
+      </div>
+
+      <div class="editor-actions">
+        <div class="action-group">
+          <button id="undo" type="button" class="text-button" disabled title="撤销上一笔 (Ctrl/Cmd+Z)">撤销</button>
+          <button id="redo" type="button" class="text-button" disabled title="重做 (Ctrl/Cmd+Shift+Z)">重做</button>
+          <button id="clear" type="button" class="text-button" disabled>重写</button>
+        </div>
+        <div class="action-group">
+          <button id="next" type="button" class="button" disabled>下一字</button>
+          <button id="show-preview" type="button" class="button primary" disabled>合并预览</button>
+        </div>
+      </div>
+      <p role="status" class="status" id="status"></p>
+    </section>
+
+    <section class="panel preview-panel" id="preview" aria-labelledby="preview-title" hidden>
+      <div class="panel-heading">
+        <h2 id="preview-title" tabindex="-1">合并预览</h2>
+        <span class="panel-hint" id="dimensions"></span>
+      </div>
+
+      <div class="preview-surface" id="preview-surface" data-surface="checker">
+        <canvas id="result" hidden aria-hidden="true"></canvas>
+        <img id="result-img" alt="合并后的手写签名">
+      </div>
+
+      <div class="export-controls">
+        <label class="control-row range-row" for="spacing">
+          <span class="control-label">字间距</span>
+          <input id="spacing" type="range" min="0" max="80" step="2" value="28">
+          <span class="range-value" id="spacing-value">28 px</span>
+        </label>
+
+        <div class="control-grid">
+          <div class="control-row">
+            <span class="control-label">排版方向</span>
+            <div class="segmented" role="group" aria-label="排版方向">
+              <button type="button" class="seg-btn" data-direction="horizontal" aria-pressed="true">横排</button>
+              <button type="button" class="seg-btn" data-direction="vertical" aria-pressed="false">竖排</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">大小比例</span>
+            <div class="segmented" role="group" aria-label="大小比例">
+              <button type="button" class="seg-btn" data-scale-mode="proportional" aria-pressed="true">原比例</button>
+              <button type="button" class="seg-btn" data-scale-mode="uniform" aria-pressed="false">等高对齐</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">导出底色</span>
+            <div class="segmented" role="group" aria-label="导出底色">
+              <button type="button" class="seg-btn" data-export-bg="transparent" aria-pressed="true">透明 PNG</button>
+              <button type="button" class="seg-btn" data-export-bg="white" aria-pressed="false">白底 PNG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button id="back" type="button" class="button">返回修改</button>
+        <div class="action-group">
+          <button id="copy-image" type="button" class="button">复制图片</button>
+          <a id="download" class="button primary" download="手写签名.png">下载 PNG</a>
+        </div>
+      </div>
+      <p role="status" class="status" id="preview-status"></p>
+      <p class="mobile-tip">手机或微信内也可长按上方签名图片直接保存</p>
+    </section>
+
+    <aside class="panel characters-panel" aria-labelledby="characters-title">
+      <div class="live-strip-wrap" id="live-strip-wrap" hidden>
+        <div class="panel-heading compact">
+          <span class="strip-label">实时效果</span>
+          <span class="panel-hint">点击预览并导出</span>
+        </div>
+        <button type="button" id="live-strip-btn" class="live-strip" aria-label="查看合并预览">
+          <canvas id="live-strip-canvas" aria-hidden="true"></canvas>
+        </button>
+      </div>
+
+      <div class="panel-heading">
+        <h2 id="characters-title">签名字序</h2>
+        <span class="panel-hint" id="character-count">已写 0 字</span>
+      </div>
+
+      <ol id="characters" class="characters"></ol>
+
+      <div class="character-actions">
+        <div class="action-group">
+          <button type="button" id="move-prev" class="text-button" disabled>前移</button>
+          <button type="button" id="move-next" class="text-button" disabled>后移</button>
+        </div>
+        <div class="action-group">
+          <button type="button" id="remove" class="text-button" disabled>删除此字</button>
+          <button type="button" id="reset" class="text-button" disabled>重新开始</button>
+        </div>
+      </div>
+
+      <p class="privacy">所有笔迹均仅在当前浏览器内存中处理，不上传服务器；刷新页面即清空，请及时保存。</p>
+    </aside>
+  </main>
+</body>
+</html>

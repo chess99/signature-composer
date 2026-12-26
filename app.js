@@ -27,6 +27,15 @@ const removeBtn = document.querySelector("#remove");
 const resetBtn = document.querySelector("#reset");
 const copyImageBtn = document.querySelector("#copy-image");
 const downloadLink = document.querySelector("#download");
+const hostOrigin = location.protocol === "file:" ? "*" : location.origin;
+function signal(value) {
+  if (parent !== window) parent.postMessage(value, hostOrigin);
+}
+// 只发送固定的动作名及容器高度。笔迹、字符、导出链接和剪贴板不跨文档。
+let hasWritten = false;
+downloadLink.addEventListener("click", () => {
+  if (downloadLink.hasAttribute("href")) signal("signature_download");
+});
 const dimensionsEl = document.querySelector("#dimensions");
 const statusEl = document.querySelector("#status");
 const previewStatusEl = document.querySelector("#preview-status");
@@ -460,6 +469,7 @@ function openPreview() {
   updateCharacters();
   updateControls();
   previewTitle.focus();
+  signal("signature_preview");
 }
 
 /* Pointer drawing */
@@ -511,6 +521,10 @@ drawing.addEventListener("pointermove", event => {
 
 function finishStroke(event) {
   if (event.pointerId !== pointer) return;
+  if (!hasWritten) {
+    hasWritten = true;
+    signal("signature_start");
+  }
   pointer = null;
   livePrevPoint = null;
   paintDrawing();
@@ -677,6 +691,7 @@ copyImageBtn.addEventListener("click", async () => {
       result.toBlob(b => (b ? resolve(b) : reject(new Error("生成图片失败"))), "image/png");
     });
     await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    signal("signature_copy");
     previewStatusEl.textContent = "已复制到剪贴板，可直接粘贴到 Word、WPS 或微信。";
   } catch {
     previewStatusEl.textContent = "当前浏览器限制了剪贴板写入，请点击「下载 PNG」或长按图片保存。";
@@ -698,3 +713,15 @@ document.addEventListener("keydown", event => {
 });
 
 refreshEditor();
+
+if (parent !== window) {
+  const workspace = document.querySelector(".workspace");
+  new ResizeObserver(() => signal(Math.ceil(workspace.getBoundingClientRect().height) + 6)).observe(workspace);
+  window.addEventListener("message", event => {
+    if (event.source !== parent || typeof event.data?.compact !== "boolean") return;
+    const { height, compact } = event.data;
+    if (!Number.isFinite(height) || height <= 0) return;
+    document.body.classList.toggle("landscape", compact);
+    document.body.style.setProperty("--landscape-size", Math.round(height * .56) + "px");
+  });
+}

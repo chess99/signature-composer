@@ -10,7 +10,11 @@
 - **米字格辅助与实时缩略条**：书写过程中右侧/上方实时呈现整串签名效果，点击即可进入预览。
 - **灵活调整字序**：支持撤销/重做（`Ctrl/Cmd+Z`）、前移/后移字序、增删任意单字。
 - **多场景导出**：支持调节字间距、横排/竖排、原比例/等高对齐、透明/白底 PNG 下载，以及浏览器一键复制图片。
-- **零上传纯本地**：启用严格的 `Content-Security-Policy: connect-src 'none'`，无需登录、不上传笔迹、不缓存数据，断网可用。
+- **笔迹留在本机**。书写、预览和 PNG 合成在独立的沙箱文档中完成，启用 `connect-src 'none'`。笔迹和图片只保存在内存，刷新页面后清空。
+
+## 网站统计
+
+官网的外层页面与 cearl.cc 共享访问统计偏好。允许后，Google Analytics 4 和百度统计记录页面访问以及开始书写、预览、点击下载和复制成功的次数。统计服务无法读取沙箱中的签名画布。点击下载仅表示发起下载，无法判断文件是否保存到磁盘。拒绝或撤回统计不影响签名功能。[隐私说明](https://cearl.cc/privacy/)
 
 ## 使用
 
@@ -34,7 +38,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 2. 打开仓库的 **Settings → Pages**。
 3. 在 **Build and deployment** 下选择 **Deploy from a branch**，选中 **main** 和 **/(root)**，然后保存。
 
-页面使用相对路径，可部署在仓库子路径下。详细设置见 [GitHub Pages 发布源文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+页面可部署在仓库子路径下。只有在 `https://cearl.cc` 的正式站点才会加载主站的统计入口。本地直接打开和开发服务器不加载统计。详细设置见 [GitHub Pages 发布源文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
 
 ## 许可证
 

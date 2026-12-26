@@ -109,6 +109,21 @@ h1 {
 }
 
 /* Workspace grid */
+.editor-frame {
+  display: block;
+  width: 100%;
+  height: 720px;
+  border: 0;
+}
+.editor-body {
+  min-height: 0;
+  padding: 2px 0 4px;
+  background: transparent;
+}
+html:has(.editor-body) { background: transparent; }
+.swatch[data-color="#141414"] { --swatch: #141414; }
+.swatch[data-color="#1b3b72"] { --swatch: #1b3b72; }
+.swatch[data-color="#b83b2a"] { --swatch: #b83b2a; }
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(17rem, 20.5rem);
@@ -676,6 +691,7 @@ input[type="range"] {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
 }
@@ -739,36 +755,39 @@ input[type="range"] {
   .subtitle {
     display: none;
   }
+}
 
-  .writing-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 8.5rem;
-    column-gap: .85rem;
-  }
+.landscape .writing-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem;
+  column-gap: .85rem;
+}
 
-  .writing-panel .panel-heading,
-  .writing-panel .brush-toolbar,
-  .writing-panel .status {
-    grid-column: 1 / -1;
-  }
+.landscape .writing-panel .panel-heading,
+.landscape .writing-panel .brush-toolbar,
+.landscape .writing-panel .status {
+  grid-column: 1 / -1;
+}
 
-  .drawing-surface {
-    width: min(100%, 24rem, 56svh);
-  }
+.landscape .drawing-surface {
+  width: min(100%, 24rem, var(--landscape-size));
+}
 
-  .writing-panel .editor-actions {
-    align-self: center;
-    align-items: stretch;
-    flex-direction: column;
-    margin-top: 0;
-  }
+.landscape .writing-panel .editor-actions {
+  align-self: center;
+  align-items: stretch;
+  flex-direction: column;
+  margin-top: 0;
+}
 
-  .writing-panel .action-group {
-    justify-content: space-between;
-  }
+.landscape .writing-panel .action-group {
+  justify-content: space-between;
+}
+.landscape .writing-panel .text-button {
+  padding-inline: .32rem;
+}
 
-  .writing-panel .action-group:last-child {
-    flex-direction: column;
-    align-items: stretch;
-  }
+.landscape .writing-panel .action-group:last-child {
+  flex-direction: column;
+  align-items: stretch;
 }
